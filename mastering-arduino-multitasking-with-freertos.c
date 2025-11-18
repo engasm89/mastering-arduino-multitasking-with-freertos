@@ -17,9 +17,9 @@ void task_slow(void) { // Slow task simulation
 
 int main(void) { // Entry point
   printf("Mastering Arduino Multitasking with FreeRTOS\n"); // Title
-  for (int t = 0; t < 10; ++t) { // Loop cycles
+  for (int t = 0; t < 20; ++t) { // Loop cycles
     task_fast(); // Run fast task
-    if (t % 2 == 0) { // Every second cycle
+    if (t % 3 == 0) { // Schedule slow task less frequently
       task_slow(); // Run slow task
     } // End scheduling
     usleep(100000); // 100ms tick
